@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Эмоциональный помощник для обучения | Искусственный интеллект</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4895ef;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #f72585;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --gradient: linear-gradient(135deg, #4361ee, #3a0ca3, #7209b7);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: var(--gradient);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Fixed Navigation Bar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(67, 97, 238, 0.95);
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .scrolled {
+            padding: 10px 0;
+            background: rgba(63, 55, 201, 0.98);
+            backdrop-filter: blur(10px);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-left: 20px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+            color: white;
+            background: var(--accent);
+            padding: 12px;
+            border-radius: 50%;
+        }
+        
+        .logo-text {
+            color: white;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.4rem;
+            margin-bottom: 3px;
+            font-weight: 600;
+        }
+        
+        .logo-text p {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            margin-right: 20px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s;
+            padding: 8px 15px;
+            border-radius: 30px;
+            position: relative;
+        }
+        
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 5px;
+            left: 50%;
+            background: white;
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+        
+        nav a:hover:after {
+            width: 70%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            margin-right: 20px;
+        }
+        
+        /* Hero Section with Padding for Fixed Nav */
+        .hero {
+            display: flex;
+            gap: 40px;
+            padding: 140px 0 80px;
+            align-items: center;
+            position: relative;
+        }
+        
+        .hero-content {
+            flex: 1;
+            color: white;
+            z-index: 2;
+        }
+        
+        .hero-content h2 {
+            font-size: 2.8rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: white;
+            color: var(--primary);
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: 2px solid white;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: transparent;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: white;
+            margin-left: 20px;
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+        
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            z-index: 2;
+            position: relative;
+        }
+        
+        .hero-image .bot-preview {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            height: 400px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .bot-header {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .bot-messages {
+            flex: 1;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            overflow-y: auto;
+            background: #f5f8ff;
+        }
+        
+        .message {
+            max-width: 80%;
+            padding: 12px 18px;
+            border-radius: 18px;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .bot-message {
+            background: white;
+            border: 1px solid #e0e0e0;
+            align-self: flex-start;
+            border-top-left-radius: 5px;
+        }
+        
+        .user-message {
+            background: var(--accent);
+            color: white;
+            align-self: flex-end;
+            border-top-right-radius: 5px;
+        }
+        
+        .bot-input {
+            padding: 15px;
+            border-top: 1px solid #e0e0e0;
+            background: white;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .try-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.4);
+        }
+        
+        .try-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.6);
+        }
+        
+        /* Sections with padding for fixed nav */
+        section {
+            padding: 100px 0;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: transform 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .feature-card i {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            background: rgba(67, 97, 238, 0.1);
+            width: 90px;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        .feature-card p {
+            font-size: 1.1rem;
+            color: #555;
+        }
+        
+        .cta-section {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .cta-section h2 {
+            font-size: 2.8rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: #555;
+        }
+        
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .benefit-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .benefit-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .benefit-card h3 i {
+            color: var(--accent);
+        }
+        
+        .benefit-card ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+        
+        .benefit-card ul li {
+            margin-bottom: 12px;
+            position: relative;
+        }
+        
+        .benefit-card ul li:before {
+            content: "✓";
+            color: var(--success);
+            font-weight: bold;
+            position: absolute;
+            left: -20px;
+        }
+        
+        .how-it-works {
+            text-align: center;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: white;
+            text-align: center;
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: white;
+            max-width: 700px;
+            margin: 0 auto 60px;
+            opacity: 0.9;
+            text-align: center;
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        
+        .step {
+            flex: 0 0 calc(25% - 30px);
+            text-align: center;
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .step:not(:last-child):after {
+            content: "";
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            width: 100%;
+            height: 2px;
+            background: var(--accent);
+            z-index: 1;
+        }
+        
+        .step h4 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+        
+        .step p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            position: relative;
+        }
+        
+        .testimonial-card i {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2rem;
+            color: var(--accent);
+            opacity: 0.2;
+        }
+        
+        .testimonial-content {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            color: #444;
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .author-img {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .author-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        
+        footer {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 60px 0 30px;
+            color: white;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+            gap: 40px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            text-align: left;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent);
+        }
+        
+        .footer-column p {
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            opacity: 0.9;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column;
+                padding: 120px 0 60px;
+            }
+            
+            .hero-content {
+                text-align: center;
+            }
+            
+            .hero-content p {
+                margin: 0 auto 30px;
+            }
+            
+            .btn-container {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+                align-items: center;
+            }
+            
+            .btn-outline {
+                margin-left: 0;
+            }
+            
+            .steps {
+                flex-direction: column;
+            }
+            
+            .step {
+                flex: 0 0 100%;
+                margin-bottom: 40px;
+            }
+            
+            .step:not(:last-child):after {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                padding: 12px 0;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-content h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-image {
+                width: 100%;
+            }
+            
+            .feature-card {
+                padding: 30px 20px;
+            }
+            
+            .cta-section h2 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        /* Добавленные стили для русской версии */
+        .russian-flag {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 30px;
+            background: linear-gradient(to bottom, 
+                #fff 0%, #fff 33%, 
+                #0039a6 33%, #0039a6 66%, 
+                #d52b1e 66%, #d52b1e 100%);
+            border-radius: 4px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            z-index: 1001;
+        }
+        
+        .russian-text {
+            font-family: 'Roboto', sans-serif;
+            text-align: justify;
+        }
+        
+        .emoji {
+            font-size: 1.5rem;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fixed Navigation Bar -->
+    <header id="navbar">
+        <div class="logo">
+            <i class="fas fa-brain"></i>
+            <div class="logo-text">
+                <h1>Учебный Барометр</h1>
+                <p>ИИ поддержка обучения</p>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#features">Возможности</a></li>
+                <li><a href="#how-it-works">Как работает</a></li>
+                <li><a href="#benefits">Преимущества</a></li>
+                <li><a href="#testimonials">Отзывы</a></li>
+                <li><a href="#cta" class="btn btn-outline">Попробовать</a></li>
+            </ul>
+        </nav>
+        <button class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </header>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Ваш Эмоциональный Помощник в Обучении</h2>
+                <p class="russian-text">ИИ-компаньон, который понимает ваше эмоциональное состояние при обучении и предоставляет персонализированную поддержку для преодоления фрустрации, тревоги и скуки.</p>
+                <div class="btn-container">
+                    <a href="#cta" class="btn">Попробовать сейчас</a>
+                    <a href="#features" class="btn btn-outline">Узнать больше</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="bot-preview">
+                    <div class="bot-header">
+                        Помощник в обучении
+                    </div>
+                    <div class="bot-messages">
+                        <div class="message bot-message">
+                            Привет! Я твой Эмоциональный Помощник в обучении. Чем могу помочь?
+                        </div>
+                        <div class="message user-message">
+                            Я чувствую себя перегруженным учебой...
+                        </div>
+                        <div class="message bot-message">
+                            Понимаю. Давай разберёмся вместе. Какой предмет ты изучаешь?
+                        </div>
+                    </div>
+                    <div class="bot-input">
+                        <button class="try-btn">Начать общение</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features">
+            <h2 class="section-title">Ключевые возможности</h2>
+            <p class="section-subtitle">Узнайте, как наш помощник может изменить ваш учебный опыт</p>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <i class="fas fa-heartbeat"></i>
+                    <h3>Распознавание эмоций</h3>
+                    <p class="russian-text">Наш ИИ понимает ваши чувства на основе того, чем вы делитесь - фрустрация, тревога, скука или энтузиазм.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-hands-helping"></i>
+                    <h3>Персонализированная поддержка</h3>
+                    <p class="russian-text">Получайте стратегии и ресурсы, адаптированные под ваше эмоциональное состояние и учебные потребности.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-book-open"></i>
+                    <h3>Учебные материалы</h3>
+                    <p class="russian-text">Доступ к специально подобранным образовательным ресурсам для улучшения понимания и мотивации.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section id="how-it-works" class="how-it-works">
+            <h2 class="section-title">Как это работает</h2>
+            <p class="section-subtitle">Наш помощник помогает справляться с учебными трудностями в 4 простых шага</p>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h4>Расскажите о своих чувствах</h4>
+                    <p>Опишите своё состояние во время учёбы</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h4>Анализ ИИ</h4>
+                    <p>Наша система понимает ваше эмоциональное состояние</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h4>Персонализированная помощь</h4>
+                    <p>Получите стратегии, адаптированные под вашу ситуацию</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h4>Учебный успех</h4>
+                    <p>Преодолейте трудности и достигните целей</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits -->
+        <section id="benefits">
+            <h2 class="section-title">Ключевые преимущества</h2>
+            <p class="section-subtitle">Преобразите свой учебный опыт с этими возможностями</p>
+            
+            <div class="benefits">
+                <div class="benefit-card">
+                    <h3><i class="fas fa-smile"></i> Снижение тревоги</h3>
+                    <ul class="russian-text">
+                        <li>Управляйте стрессом перед экзаменами</li>
+                        <li>Освойте техники дыхания</li>
+                        <li>Развивайте позитивный настрой</li>
+                        <li>Преодолейте страх неудачи</li>
+                    </ul>
+                </div>
+                <div class="benefit-card">
+                    <h3><i class="fas fa-lightbulb"></i> Улучшение концентрации</h3>
+                    <ul class="russian-text">
+                        <li>Повышайте внимание во время занятий</li>
+                        <li>Преодолевайте ментальные блоки</li>
+                        <li>Развивайте лучшие учебные привычки</li>
+                        <li>Сохраняйте мотивацию на протяжении всего пути</li>
+                    </ul>
+                </div>
+                <div class="benefit-card">
+                    <h3><i class="fas fa-chart-line"></i> Повышение успеваемости</h3>
+                    <ul class="russian-text">
+                        <li>Легче понимайте сложные концепции</li>
+                        <li>Развивайте эффективные стратегии обучения</li>
+                        <li>Обретайте уверенность в своих силах</li>
+                        <li>Добивайтесь лучших академических результатов</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section id="cta" class="cta-section">
+            <h2>Готовы преобразить свой учебный опыт?</h2>
+            <p class="russian-text">Попробуйте нашего помощника и узнайте, как понимание своих эмоций ведёт к академическому успеху.</p>
+            <button id="launchBot" class="btn" style="background: var(--primary); color: white; border: none; padding: 15px 50px; font-size: 1.3rem; margin-top: 20px;">
+                Запустить помощника
+            </button>
+            <p style="margin-top: 20px; font-size: 0.9rem; color: #777;">Помощник откроется в чате</p>
+        </section>
+
+        <!-- Testimonials -->
+        <section id="testimonials">
+            <h2 class="section-title">Что говорят студенты</h2>
+            <p class="section-subtitle">Услышьте истории студентов, преобразивших свой учебный опыт</p>
+            
+            <div class="testimonials">
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p class="testimonial-content russian-text">Этот помощник помог мне преодолеть страх перед математикой. Дыхательные упражнения и пошаговое руководство сделали сложные задачи понятными.</p>
+                    <div class="testimonial-author">
+                        <div class="author-img">СЖ</div>
+                        <div class="author-info">
+                            <h4>Софья</h4>
+                            <p>Студентка инженерного факультета</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p class="testimonial-content russian-text">Когда я застрял и расстроился из-за ошибки в коде, помощник предоставил именно те ресурсы, которые помогли мне лучше понять концепции.</p>
+                    <div class="testimonial-author">
+                        <div class="author-img">РК</div>
+                        <div class="author-info">
+                            <h4>Роман</h4>
+                            <p>Студент компьютерных наук</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p class="testimonial-content russian-text">Эмоциональная поддержка помогла мне сохранять мотивацию во время сессии. Это как персональный коуч, доступный 24/7.</p>
+                    <div class="testimonial-author">
+                        <div class="author-img">ДИ</div>
+                        <div class="author-info">
+                            <h4>Дмитрий</h4>
+                            <p>Студент физического факультета</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script type="text/javascript">
+        (function(d, t) {
+            var v = d.createElement(t), s = d.getElementsByTagName(t)[0];
+            v.onload = function() {
+                window.voiceflow.chat.load({
+                    verify: { projectID: '688b20985b00ea8cc914c694' },
+                    url: 'https://general-runtime.voiceflow.com',
+                    versionID: 'production',
+                    voice: {
+                        url: "https://runtime-api.voiceflow.com"
+                    },
+                    launch: {
+                        autoShow: false
+                    }
+                });
+            }
+            v.src = "https://cdn.voiceflow.com/widget-next/bundle.mjs"; 
+            v.type = "text/javascript"; 
+            s.parentNode.insertBefore(v, s);
+        })(document, 'script');
+        
+        // Запуск бота при клике на кнопку
+        document.getElementById('launchBot').addEventListener('click', function() {
+            const originalText = this.innerHTML;
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Запуск...';
+            
+            if (window.voiceflow && window.voiceflow.chat) {
+                window.voiceflow.chat.open();
+                this.innerHTML = originalText;
+            } else {
+                window.voiceflow = window.voiceflow || [];
+                window.voiceflow.push(function() {
+                    this.chat.open();
+                    document.getElementById('launchBot').innerHTML = originalText;
+                });
+            }
+        }); 
+        
+        // Make the "Start Conversation" button in the preview work
+        document.querySelector('.try-btn')?.addEventListener('click', function() {
+            document.getElementById('launchBot').click();
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            const nav = document.querySelector('nav ul');
+            if (nav.style.display === 'flex') {
+                nav.style.display = 'none';
+            } else {
+                nav.style.display = 'flex';
+                nav.style.flexDirection = 'column';
+                nav.style.position = 'absolute';
+                nav.style.top = '100%';
+                nav.style.right = '0';
+                nav.style.background = 'rgba(67, 97, 238, 0.95)';
+                nav.style.padding = '20px';
+                nav.style.borderRadius = '0 0 10px 10px';
+            }
+        });
+    </script>
+</body>
+</html>
